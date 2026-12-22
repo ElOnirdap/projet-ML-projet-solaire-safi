@@ -1,0 +1,22 @@
+# Données (trop lourdes pour GitHub, elles restent sur le Drive)
+data/*
+!data/README.md
+*.xlsx
+*.xls
+*.csv
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Modèles entraînés
+*.pkl
+*.joblib
+
+# Système
+.DS_Store
+Thumbs.db
