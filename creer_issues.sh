@@ -22,7 +22,7 @@ issue "J3 — Analyse exploratoire de la production" "Courbes par jour et par sa
 issue "J4 — Régression : linéaire, Ridge, KNN" "Notebook 02. Découpage chronologique, MAE, RMSE, R²." "$ALI" "supervisé"
 issue "J5 — Régression : Random Forest, XGBoost" "Réglage par TimeSeriesSplit." "$ALI" "supervisé"
 issue "J5 — Clustering K-Means et CAH des journées" "Choix de k, silhouette, interprétation." "$ALI" "non supervisé"
-issue "J6 — SHAP et page Prévision" "Explication du meilleur modèle, page Streamlit Prévision." "$ALI" "restitution"
+issue "J6 — SHAP et page Prévision" "Explication du meilleur modèle, page Django Prévision." "$ALI" "restitution"
 
 # Yasser EL-ABBADI
 issue "J1 — Lire l'article et repérer les pannes" "Article : https://pmc.ncbi.nlm.nih.gov/articles/PMC7843394" "$YASSER_E" "données"
@@ -31,7 +31,7 @@ issue "J3 — Analyse exploratoire des pannes" "Fréquence, durée, moments des 
 issue "J4 — Classification : régression logistique, SVM" "Notebook 03. Pondération des classes." "$YASSER_E" "supervisé"
 issue "J5 — Classification : Random Forest, XGBoost, SMOTE" "Rappel, précision, F1, PR-AUC." "$YASSER_E" "supervisé"
 issue "J5 — Isolation Forest et LOF" "Détection sans étiquette, comparaison aux vraies pannes." "$YASSER_E" "non supervisé"
-issue "J6 — SHAP et page Alertes" "Comparaison supervisé / non supervisé, page Streamlit Alertes." "$YASSER_E" "restitution"
+issue "J6 — SHAP et page Alertes" "Comparaison supervisé / non supervisé, page Django Alertes." "$YASSER_E" "restitution"
 
 # Yasser OURAHOU
 issue "J1 — Météo Open-Meteo de Safi" "Latitude 32.3265, longitude -9.2634, juin 2016 à décembre 2018." "$YASSER_O" "données"
@@ -40,6 +40,6 @@ issue "J3 — Analyse exploratoire des journées" "Distribution des journées, e
 issue "J4 — Classification : arbre de décision, KNN" "Notebook 04." "$YASSER_O" "supervisé"
 issue "J5 — Classification : Random Forest, XGBoost" "Rappel, précision, F1." "$YASSER_O" "supervisé"
 issue "J5 — DBSCAN et ACP" "Projection 2D, comparaison avec les groupes K-Means." "$YASSER_O" "non supervisé"
-issue "J6 — SHAP, page Journées types et assemblage Streamlit" "Page Streamlit Journées types, assemblage final." "$YASSER_O" "restitution"
+issue "J6 — SHAP, page Journées types et assemblage Django" "Page Django Journées types, assemblage final." "$YASSER_O" "restitution"
 
 echo "Issues créées."

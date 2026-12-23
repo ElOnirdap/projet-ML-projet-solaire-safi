@@ -8,5 +8,6 @@ scikit-learn
 xgboost
 imbalanced-learn
 shap
-streamlit
+django
+joblib
 requests

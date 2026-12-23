@@ -20,3 +20,6 @@ venv/
 # Système
 .DS_Store
 Thumbs.db
+
+# Django
+db.sqlite3

@@ -29,7 +29,7 @@ Chaque tâche correspond à une issue GitHub (voir `creer_issues.sh`). Cocher la
 - [ ] J3 — Analyse exploratoire des journées
 - [ ] J4 — Classification : arbre de décision, KNN
 - [ ] J5 — Classification : Random Forest, XGBoost ; DBSCAN et ACP
-- [ ] J6 — SHAP ; page « Journées types » ; assemblage du tableau de bord Streamlit
+- [ ] J6 — SHAP ; page « Journées types » ; assemblage du tableau de bord Django
 - [ ] J7 — Rédiger et présenter ses deux modèles
 
 ## Ensemble

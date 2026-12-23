@@ -1,0 +1,10 @@
+{% extends "solaire/base.html" %}
+{% block contenu %}
+  <h2>Tableau de bord</h2>
+  <p>Ce tableau de bord présente les résultats du projet sur l'installation photovoltaïque de 5,94 kWp de Safi.</p>
+  <ul>
+    <li><a href="{% url 'prevision' %}">Prévision</a> : production prévue et réelle (Ali KHARBOUCHE)</li>
+    <li><a href="{% url 'alertes' %}">Alertes</a> : pannes et anomalies détectées (Yasser EL-ABBADI)</li>
+    <li><a href="{% url 'journees' %}">Journées types</a> : groupes de journées et journées de faible production (Yasser OURAHOU)</li>
+  </ul>
+{% endblock %}

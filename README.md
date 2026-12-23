@@ -30,7 +30,8 @@ Les fichiers Excel ne sont **pas** versionnés sur GitHub : ils restent sur le G
 ```
 data/        lien vers les données (les gros fichiers restent sur le Drive)
 notebooks/   un notebook par partie
-app/         tableau de bord Streamlit (une page par membre)
+app/         tableau de bord Django (une page par membre)
+modeles/     modèles entraînés (joblib), chargés par le tableau de bord
 rapport/     rapport et présentation
 docs/        cahier des charges
 ```
@@ -39,10 +40,13 @@ docs/        cahier des charges
 
 ```bash
 pip install -r requirements.txt
-streamlit run app/app.py
+cd app
+python manage.py runserver
 ```
 
 Sur Google Colab : ouvrir le notebook depuis GitHub, puis monter le Drive pour accéder aux données.
+
+Le tableau de bord s'ouvre ensuite sur http://127.0.0.1:8000. Chaque membre complète sa page dans `app/solaire/views.py` et `app/solaire/templates/solaire/`.
 
 ## Règles de travail sur GitHub
 
