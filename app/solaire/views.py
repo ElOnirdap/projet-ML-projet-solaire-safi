@@ -5,6 +5,7 @@ Les modèles entraînés dans les notebooks sont enregistrés avec joblib dans l
 """
 from pathlib import Path
 
+import pandas as pd
 from django.shortcuts import render
 
 RACINE = Path(__file__).resolve().parents[2]      # dossier du projet
@@ -18,8 +19,14 @@ def accueil(request):
 
 def prevision(request):
     # Responsable : Ali KHARBOUCHE
-    # À compléter : charger le modèle de régression (joblib), afficher prévu vs réel, MAE, SHAP.
     contexte = {"responsable": "Ali KHARBOUCHE"}
+
+    # Bloc 1 : tableau des résultats des modèles (trié du meilleur au moins bon)
+    chemin = MODELES_DIR / "resultats_regression.csv"
+    if chemin.exists():
+        resultats = pd.read_csv(chemin).sort_values("mae").round(3)
+        contexte["resultats"] = resultats.to_dict("records")
+
     return render(request, "solaire/prevision.html", contexte)
 
 

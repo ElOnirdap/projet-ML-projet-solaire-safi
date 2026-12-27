@@ -1,7 +1,28 @@
 {% extends "solaire/base.html" %}
-{% block titre %}Production prévue vs réelle — Solaire Safi{% endblock %}
+{% block titre %}Prévision — Solaire Safi{% endblock %}
 {% block contenu %}
-  <h2>Production prévue vs réelle</h2>
+  <h2>Prévision de la production (m-Si)</h2>
   <p class="responsable">Responsable : {{ responsable }}</p>
-  <p>À compléter : courbe prévu / réel, erreur MAE, explication SHAP.</p>
+
+  <h3>1. Comparaison des modèles (période de test : sept. 2017 → juil. 2018)</h3>
+  {% if resultats %}
+    <table style="border-collapse: collapse; width: 100%;">
+      <tr style="background: #1f3864; color: white;">
+        <th style="padding: 8px; text-align: left;">Modèle</th>
+        <th style="padding: 8px;">MAE (W)</th>
+        <th style="padding: 8px;">RMSE (W)</th>
+        <th style="padding: 8px;">R²</th>
+      </tr>
+      {% for r in resultats %}
+        <tr style="{% if forloop.first %}background: #e8f5e9; font-weight: bold;{% endif %} border-bottom: 1px solid #ddd;">
+          <td style="padding: 8px;">{{ r.modele }}{% if forloop.first %} 🥇{% endif %}</td>
+          <td style="padding: 8px; text-align: center;">{{ r.mae }}</td>
+          <td style="padding: 8px; text-align: center;">{{ r.rmse }}</td>
+          <td style="padding: 8px; text-align: center;">{{ r.r2 }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>Résultats introuvables : lance d'abord le notebook <code>02_prevision_clustering.ipynb</code>.</p>
+  {% endif %}
 {% endblock %}
