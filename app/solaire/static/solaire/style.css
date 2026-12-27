@@ -1,0 +1,53 @@
+/* Palette « éco nature » */
+:root {
+  --creme: #f3efe4;         /* fond de page */
+  --creme-fonce: #ece7da;
+  --foret: #14532d;         /* vert forêt : couleur principale */
+  --foret-clair: #2f6b45;
+  --texte: #1c2b22;
+  --doux: #6b7c70;          /* texte secondaire */
+  --filet: #e5e0d3;         /* lignes fines du tableau */
+  --soleil: #fbbf24;        /* accent jaune (jauges) */
+}
+
+body { background: var(--creme); color: var(--texte); font-family: 'Inter', sans-serif; }
+h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; color: var(--foret); font-weight: 500; }
+
+/* Barre de navigation en haut */
+.barre { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: 1.4rem 0; }
+.logo { font-family: 'Fraunces', serif; font-size: 1.45rem; color: var(--foret); text-decoration: none; }
+.liens { margin-left: auto; display: flex; gap: .3rem; flex-wrap: wrap; }
+.liens a { color: var(--doux); text-decoration: none; padding: .45rem 1.1rem; border-radius: 999px; font-size: .93rem; }
+.liens a:hover { background: var(--creme-fonce); color: var(--foret); }
+.liens a.actif { background: var(--foret); color: var(--creme); }
+
+.sous-titre { color: var(--doux); font-style: italic; }
+
+/* Cartes */
+.carte { background: #fff; border-radius: 20px; padding: 1.5rem; height: 100%; }
+.carte-verte { background: var(--foret); color: var(--creme); border-radius: 20px; padding: 1.5rem; height: 100%;
+               display: flex; justify-content: space-between; align-items: center; }
+.etiquette { font-size: .82rem; color: var(--doux); }
+.carte-verte .etiquette { color: rgba(243, 239, 228, .75); }
+.grand-chiffre { font-size: 2.3rem; font-weight: 500; color: var(--foret); letter-spacing: -.02em; line-height: 1.1; }
+.unite { font-size: 1rem; color: var(--doux); }
+
+/* Tableau à filets fins (style article scientifique) */
+.tableau { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.tableau th { color: var(--doux); font-weight: 400; border-bottom: 1px solid var(--texte); padding: .5rem 0; text-align: right; }
+.tableau td { border-bottom: 1px solid var(--filet); padding: .65rem 0; text-align: right; }
+.tableau th:first-child, .tableau td:first-child { text-align: left; }
+.tableau tr.meilleur td { color: var(--foret); font-weight: 600; }
+.point { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--soleil); margin-right: .5rem; }
+
+/* Simulateur */
+.champ label { font-size: .82rem; color: var(--doux); display: block; margin-bottom: .3rem; }
+.champ input { width: 100%; background: var(--creme); border: 1px solid transparent; border-radius: 12px; padding: .55rem .8rem; }
+.champ input:focus { outline: none; border-color: var(--foret-clair); background: #fff; }
+.bouton { background: var(--foret); color: var(--creme); border: none; border-radius: 999px; padding: .62rem 1.6rem; width: 100%; }
+.bouton:hover { background: var(--foret-clair); }
+.resultat { font-family: 'Fraunces', serif; font-size: 2.5rem; color: var(--foret); }
+.jauge { flex: 1; height: 10px; background: var(--creme-fonce); border-radius: 5px; overflow: hidden; }
+.jauge div { height: 100%; background: var(--soleil); border-radius: 5px; }
+
+.pied { color: var(--doux); font-size: .82rem; text-align: center; padding: 2.5rem 0 1.5rem; }

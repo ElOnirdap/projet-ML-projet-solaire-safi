@@ -5,27 +5,66 @@ Les modèles entraînés dans les notebooks sont enregistrés avec joblib dans l
 """
 from pathlib import Path
 
+import joblib
 import pandas as pd
 from django.shortcuts import render
 
 RACINE = Path(__file__).resolve().parents[2]      # dossier du projet
 DATA_DIR = RACINE / "data"
 MODELES_DIR = RACINE / "modeles"
+PUISSANCE_CRETE = 2040  # W, puissance maximale de l'installation
 
 
 def accueil(request):
     return render(request, "solaire/accueil.html")
 
 
-def prevision(request):
-    # Responsable : Ali KHARBOUCHE
-    contexte = {"responsable": "Ali KHARBOUCHE"}
+# Le modèle est chargé une seule fois, puis gardé en mémoire
+_modele_xgb = None
 
-    # Bloc 1 : tableau des résultats des modèles (trié du meilleur au moins bon)
+def charger_modele():
+    global _modele_xgb
+    if _modele_xgb is None:
+        chemin = MODELES_DIR / "xgboost_msi.joblib"
+        if chemin.exists():
+            _modele_xgb = joblib.load(chemin)
+    return _modele_xgb
+
+
+def prevision(request):
+    contexte = {}
+
+    # Résultats des modèles : tableau + cartes du haut
     chemin = MODELES_DIR / "resultats_regression.csv"
     if chemin.exists():
-        resultats = pd.read_csv(chemin).sort_values("mae").round(3)
-        contexte["resultats"] = resultats.to_dict("records")
+        resultats = pd.read_csv(chemin).sort_values("mae").round(3).to_dict("records")
+        meilleur = resultats[0]
+        contexte.update({
+            "resultats": resultats,
+            "meilleur": meilleur,
+            "nb_modeles": len(resultats),
+            "r2_pct": int(round(meilleur["r2"] * 100)),       # 99 (texte de l'anneau)
+            "anneau": int(round(meilleur["r2"] * 157)),       # longueur de l'arc colore
+        })
+
+    # Simulateur (valeurs par defaut = une journee de juin vers midi)
+    champs = {"ensoleillement": "800", "temp_air": "25", "temp_panneau": "45",
+              "heure_decimale": "12.5", "mois": "6"}
+    valeurs = {nom: request.GET.get(nom, defaut) for nom, defaut in champs.items()}
+    contexte["valeurs"] = valeurs
+
+    if "ensoleillement" in request.GET:          # le formulaire a ete envoye
+        paquet = charger_modele()
+        if paquet is None:
+            contexte["erreur"] = "Modèle introuvable : lance le notebook 02."
+        else:
+            try:
+                ligne = pd.DataFrame([{nom: float(valeurs[nom]) for nom in paquet["variables"]}])
+                prevue = max(float(paquet["modele"].predict(ligne)[0]), 0)
+                contexte["prediction"] = round(prevue, 1)
+                contexte["pourcentage"] = min(int(round(prevue / PUISSANCE_CRETE * 100)), 100)
+            except ValueError:
+                contexte["erreur"] = "Valeurs invalides : saisis des nombres."
 
     return render(request, "solaire/prevision.html", contexte)
 
