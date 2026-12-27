@@ -13,6 +13,8 @@ RACINE = Path(__file__).resolve().parents[2]      # dossier du projet
 DATA_DIR = RACINE / "data"
 MODELES_DIR = RACINE / "modeles"
 PUISSANCE_CRETE = 2040  # W, puissance maximale de l'installation
+MOIS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
+           "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
 
 def accueil(request):
@@ -46,6 +48,21 @@ def prevision(request):
             "r2_pct": int(round(meilleur["r2"] * 100)),       # 99 (texte de l'anneau)
             "anneau": int(round(meilleur["r2"] * 157)),       # longueur de l'arc colore
         })
+
+    # Graphique prévu / réel : données de la période de test, découpées par semaine
+    chemin_pred = MODELES_DIR / "predictions_test.csv"
+    if chemin_pred.exists():
+        pred = pd.read_csv(chemin_pred, parse_dates=["horodatage"])
+        pred["semaine"] = pred["horodatage"].dt.to_period("W").dt.start_time
+        graphique = {}
+        for debut, groupe in pred.groupby("semaine"):
+            libelle = f"Semaine du {debut.day} {MOIS_FR[debut.month - 1]} {debut.year}"
+            graphique[libelle] = {
+                "heures": groupe["horodatage"].dt.strftime("%d/%m %H:%M").tolist(),
+                "reel": groupe["reel"].round(1).tolist(),
+                "prevu": groupe["prevu"].round(1).tolist(),
+            }
+        contexte["graphique"] = graphique
 
     # Simulateur (valeurs par defaut = une journee de juin vers midi)
     champs = {"ensoleillement": "800", "temp_air": "25", "temp_panneau": "45",
